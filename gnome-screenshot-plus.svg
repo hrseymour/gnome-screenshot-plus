@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>GNOME Screenshot Plus</title>
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#253c58"/><stop offset="1" stop-color="#101b2e"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9df9e6"/><stop offset=".48" stop-color="#31c8d6"/><stop offset="1" stop-color="#4379ed"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#304e74"/><stop offset="1" stop-color="#14243e"/></linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c6a9ff"/><stop offset="1" stop-color="#805cf5"/></linearGradient>
+  </defs>
+  <!-- Rounded camera body; layered edge creates a GNOME-style dimensional silhouette. -->
+  <rect x="13" y="35" width="230" height="204" rx="48" fill="#0a1220" opacity=".17"/>
+  <rect x="15" y="25" width="226" height="205" rx="46" fill="#101b2c"/>
+  <rect x="15" y="19" width="226" height="205" rx="46" fill="url(#body)" stroke="#58718e" stroke-width="2"/>
+  <rect x="34" y="38" width="188" height="165" rx="29" fill="#0b172b" stroke="#385570" stroke-width="2"/>
+  <!-- Four cyan selection brackets. -->
+  <path d="M52 82V58H78 M178 58H204V82 M52 159V183H78 M178 183H204V159" fill="none" stroke="url(#glass)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Lens with aperture cutouts. -->
+  <circle cx="128" cy="120" r="53" fill="url(#lens)" stroke="#748fab" stroke-width="3"/>
+  <circle cx="128" cy="120" r="43" fill="url(#glass)"/>
+  <path d="M128 77 165 99 146 99 124 137 103 137 119 110 102 81Z M165 99 170 128 149 140 138 121 150 100Z M149 140 128 163 106 151 115 135 137 135Z M106 151 85 120 102 95 118 105 102 134Z" fill="#13283e" opacity=".67"/>
+  <circle cx="128" cy="120" r="19" fill="#152a44" stroke="#a3f7ef" stroke-width="2"/>
+  <circle cx="121" cy="113" r="5" fill="#c7fff5"/>
+  <!-- Violet OCR/AI sparkle badge. -->
+  <circle cx="204" cy="202" r="41" fill="#101b2e"/>
+  <circle cx="204" cy="200" r="35" fill="url(#badge)" stroke="#e3d6ff" stroke-width="2"/>
+  <path d="M204 178Q207 194 225 200Q207 204 204 222Q200 204 183 200Q200 195 204 178Z" fill="#fff"/>
+  <path d="M220 174Q222 181 230 183Q222 185 220 192Q218 185 210 183Q218 181 220 174Z" fill="#fff" opacity=".9"/>
+</svg>

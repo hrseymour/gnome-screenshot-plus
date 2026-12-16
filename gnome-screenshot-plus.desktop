@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=GNOME Screenshot Plus
+Comment=Capture screenshots, extract text with Gemini, and search your history
+Exec=/usr/local/bin/screenshot-plus
+Icon=gnome-screenshot-plus
+Terminal=false
+Categories=Utility;Graphics;
+Keywords=screenshot;capture;OCR;history;Gemini;
+StartupWMClass=gnome-screenshot-plus
+Actions=History;
+
+[Desktop Action History]
+Name=Screenshot History
+Exec=/usr/local/bin/screenshot-plus --history

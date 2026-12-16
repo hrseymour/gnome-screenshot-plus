@@ -1,0 +1,9 @@
+name: Core tests
+on: [push, pull_request]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile screenshot-clone.py
+      - run: python3 -m unittest discover -s tests -v
