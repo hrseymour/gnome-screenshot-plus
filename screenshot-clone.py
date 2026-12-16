@@ -482,19 +482,6 @@ def main():
             self.pointer = Gtk.CheckButton(label='Include pointer')
             self.pointer.set_active(prefs['include_pointer'])
             setup.pack_start(self.pointer, False, False, 0)
-            self.note = Gtk.Label(xalign=0, wrap=True, max_width_chars=48)
-            self.note.get_style_context().add_class('dim-label')
-            if self.wayland:
-                self.pointer.set_sensitive(False)
-                if self.native_gnome:
-                    self.note.set_text('Wayland: direct capture uses the selected mode. Drag and release for area capture. The GNOME picker is a fallback if direct capture is unavailable.')
-                elif self.targets:
-                    self.note.set_text('Wayland: supported modes are requested directly. Other modes use the system picker. Pointer selection is controlled by the desktop.')
-                else:
-                    self.note.set_text('Wayland: install gnome-screenshot for direct capture on compatible GNOME versions. Otherwise the system picker is required.')
-            else:
-                self.note.set_text('X11: for a window capture, use a short delay to focus the target window. Press Esc to cancel area selection.')
-            setup.pack_start(self.note, False, False, 0)
             self.archive = Gtk.CheckButton(label='Save captures to local history')
             self.archive.set_active(prefs['archive'] and self.history is not None)
             self.archive.set_sensitive(self.history is not None)
@@ -502,7 +489,7 @@ def main():
             self.auto_ocr = Gtk.CheckButton(label='Automatically send screenshots to Gemini for OCR')
             self.auto_ocr.set_active(prefs['auto_ocr'])
             setup.pack_start(self.auto_ocr, False, False, 0)
-            privacy = Gtk.Label(label='Cloud OCR sends the image to Google. Archived OCR text is also sent for semantic indexing. Disable history or automatic OCR for sensitive captures.', wrap=True, xalign=0, max_width_chars=55)
+            privacy = Gtk.Label(label='Cloud OCR sends the image to Google.', wrap=True, xalign=0, max_width_chars=55)
             setup.pack_start(privacy, False, False, 0)
             if self.history_error:
                 setup.pack_start(Gtk.Label(label='History unavailable: '+self.history_error, wrap=True), False, False, 0)
@@ -645,9 +632,7 @@ def main():
             entry = Gtk.Entry(visibility=False, placeholder_text='Paste a Gemini API key', activates_default=True)
             entry.set_input_purpose(Gtk.InputPurpose.PASSWORD)
             content.pack_start(entry, False, False, 0)
-            content.pack_start(Gtk.Label(label='Leave the key blank to keep your existing credential. '
-                'Keys are stored in the desktop keyring, never in settings or history. '
-                'Environment keys take precedence.', wrap=True, xalign=0, max_width_chars=55), False, False, 0)
+            content.pack_start(Gtk.Label(label='Leave the key blank to keep your existing credential. ', wrap=True, xalign=0, max_width_chars=55), False, False, 0)
             status = Gtk.Label(xalign=0, wrap=True, max_width_chars=55)
             status.set_text(message)
             content.pack_start(status, False, False, 0)
